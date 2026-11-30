@@ -164,7 +164,7 @@ function LoadBookInfo(book) {
   bookStar.classList.add("bookStar");
   bookInfo.appendChild(bookStar);
   
-  for (let count=0; count<=5; count++;) {
+  for (let count=0; count<=5; count++) {
     let star = document.createElement("span");
     star.textContent = "☆";
     if (count <= book.rate) {
