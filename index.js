@@ -112,39 +112,72 @@ function LoadBooks() {
 }
 
 function LoadBookInfo(book) {
-  const bookPanel = document.querySelector(".bookPanel");
-  const bookInfo = bookPanel.getElementsByClassName("bookInfo")[0];
-  const img = bookPanel.querySelector("img");
+  const aside = document.getElementsByTagName("aside")[0];
+  
+  let bookPanel = document.createElement("div");
+  bookPanel.classList.add("bookPanel");
+  aside.appendChild(bookPanel);
+  
+  let bookInfo = document.createElement("div");
+  bookInfo.classList.add("bookInfo");
+  
+  let img = document.createElement("img");
   img.src = book.src;
   img.alt = "책 표지";
 
-  const title = bookInfo.querySelector("h3");
-  title.textContent = book.title;
+  bookPanel.appendChild(img);
+  bookPanel.appendChild(bookInfo);
 
-  const author = bookInfo.querySelector("p:nth-of-type(1)");
+  let title = document.createElement("h3");
+  title.textContent = book.title;
+  bookInfo.appendChild(title);
+  bookInfo.appendChild(document.createElement("hr"));
+
+  let author = document.createElement("p");
   author.textContent = `저자 | ${book.author}`;
 
-  const publisher = bookInfo.querySelector("p:nth-of-type(2)");
+  let publisher = document.createElement("p");
   publisher.textContent = `출판사 | ${book.publisher}`;
 
-  const date = bookInfo.querySelector("p:nth-of-type(3)");
+  let date = document.createElement("p");
   date.textContent = `출간일 | ${book.date}`;
 
-  const genre = bookInfo.querySelector("p:nth-of-type(4)");
+  let genre = document.createElement("p");
   genre.textContent = `장르 | ${book.genre}`;
 
-  const desc = bookInfo.querySelector(".bookDescription p");
+  let bookDesc = document.createElement("div");
+  bookDesc.classList.add("bookDescription");
+  let bookDescTitle = document.createElement("h4");
+  bookDescTitle.textContent = "서평";
+  let desc = document.createElement("p");
   desc.textContent = book.desc;
 
-  const rate = bookInfo.querySelectorAll(".bookStar span");
-  let count = 0;
-  for (const star of rate) {
-    count += 1;
+  bookInfo.appendChild(author);
+  bookInfo.appendChild(date);
+  bookInfo.appendChild(genre);
+  bookInfo.appendChild(bookDesc);
+  bookDesc.appendChild(bookDescTitle);
+  bookDesc.appendChild(document.createElement("hr"));
+  bookDesc.appendChild(desc);
+
+  let bookStar = document.createElement("div");
+  bookStar.classList.add("bookStar");
+  bookInfo.appendChild(bookStar);
+  
+  for (let count=0; count<=5; count++;) {
+    let star = document.createElement("span");
     star.textContent = "☆";
     if (count <= book.rate) {
       star.textContent = "★";
     }
+    bookStar.appendChild(star);
   }
+
+  let closeBtn = document.createElement("input");
+  closeBtn.type = "button";
+  closeBtn.value = "X";
+  bookInfo.appendChild(closeBtn);
+  
 }
 
 LoadBooks();
