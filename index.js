@@ -113,6 +113,10 @@ function LoadBooks() {
 
 function LoadBookInfo(book) {
   const aside = document.getElementsByTagName("aside")[0];
+
+  if (aside.hasChildNodes()) {
+    aside.replaceChildren();
+  }
   
   let bookPanel = document.createElement("div");
   bookPanel.classList.add("bookPanel");
