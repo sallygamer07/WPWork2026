@@ -111,11 +111,15 @@ function LoadBooks() {
   }
 }
 
+function ClearChild(parent) {
+  parent.replaceChildren();
+}
+
 function LoadBookInfo(book) {
   const aside = document.getElementsByTagName("aside")[0];
 
   if (aside.hasChildNodes()) {
-    aside.replaceChildren();
+    ClearChild(aside);
   }
   
   let bookPanel = document.createElement("div");
@@ -180,8 +184,8 @@ function LoadBookInfo(book) {
   let closeBtn = document.createElement("input");
   closeBtn.type = "button";
   closeBtn.value = "X";
-  bookInfo.appendChild(closeBtn);
-  
+  closeBtn.addEventListener("click", () => ClearChild(aside));
+  bookPanel.appendChild(closeBtn); 
 }
 
 LoadBooks();
