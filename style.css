@@ -9,7 +9,7 @@ html {
   display: block;
   max-width: 100%;
   max-height: 100%;
-  overflow-x: hidden;
+  overflow: hidden;
   background-color: #dda15e;
   font-family: "MaruBuri";
 }
@@ -149,14 +149,14 @@ aside {
 .bookPanel {
   display: flex;
   width: fit-content;
-  max-height: 90%;
+  height: 90vh;
   padding: 10px;
   background-color: #fefae0;
   color: #283618;
   border-radius: 5px;
 }
 .bookPanel img {
-  max-width: 300px;
+  max-width: 20vh;
   height: auto;
   border-radius: 5px;
 }
