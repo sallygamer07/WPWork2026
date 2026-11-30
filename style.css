@@ -89,9 +89,6 @@ header h3 {
 }
 
 footer {
-  position: fixed;
-  bottom: 0;
-  left: 0;
   padding: 5px;
   max-width: 100%;
   width: 100%;
