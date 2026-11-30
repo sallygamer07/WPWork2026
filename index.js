@@ -91,11 +91,6 @@ const books = [
   },
 ];
 
-function ChangeTheme() {
-  let header = document.getElementsByTagName("header")[0];
-  header.style.backgroundcolor = #ffffff;
-}
-
 function LoadBooks() {
   const section = document.getElementsByTagName("section")[0];
   let bookshelfLine = document.createElement("div");
