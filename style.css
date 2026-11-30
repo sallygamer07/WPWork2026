@@ -149,6 +149,7 @@ aside {
 .bookPanel {
   display: flex;
   width: fit-content;
+  max-height: 90%;
   padding: 10px;
   background-color: #fefae0;
   color: #283618;
