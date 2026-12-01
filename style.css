@@ -5,10 +5,11 @@
   font-display: swap;
 }
 @font-face {
-    font-family: 'JoseonGulim';
-    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-04@1.0/ChosunGu.woff') format('woff');
-    font-weight: normal;
-    font-display: swap;
+  font-family: "JoseonGulim";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-04@1.0/ChosunGu.woff")
+    format("woff");
+  font-weight: normal;
+  font-display: swap;
 }
 
 html {
@@ -102,6 +103,7 @@ footer {
   max-width: 100%;
   width: 100%;
   background-color: #283618;
+  font-family: "JoseonGulim";
 }
 
 footer p {
@@ -126,11 +128,10 @@ nav {
   top: 0;
   width: 100%;
   background-color: #606c38;
-  font-family: "JoseonGulim";
 }
 
 nav input[type="button"],
-.subNavBtn {
+#subNavBtn {
   margin: 0 0 0 20px;
   padding: 5px 10px;
   width: 80px;
@@ -140,16 +141,16 @@ nav input[type="button"],
   cursor: pointer;
   color: #283618;
   background-color: #dda15e;
+  font-family: "JoseonGulim";
 }
 nav input[type="button"]:hover,
-.subNavBtn:hover {
+#subNavBtn:hover {
   background-color: #283618;
   color: #fefae0;
 }
 
-nav .subNavBtn {
-  margin-left: auto !important;
-  margin-right: 10px !important;
+li {
+  color: #dda15e;
 }
 
 aside {

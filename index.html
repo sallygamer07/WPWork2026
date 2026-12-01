@@ -5,37 +5,69 @@
     <title>웹프로젝트 종합과제 | 202680059 홍예은</title>
     <link rel="stylesheet" href="style.css" />
     <script src="index.js" defer></script>
+    <style>
+      a {
+        text-decoration: none;
+        color: #fefae0;
+      }
+      a:hover {
+        color: #dda15e;
+      }
+
+      .audioPlayer span {
+        color: #606c38;
+        padding: 10px 10px 0 0;
+      }
+
+      #subNavBtn {
+        margin-left: auto;
+        margin-right: 10px;
+      }
+    </style>
   </head>
   <body>
     <header>
       <h2>나만의 책장</h2>
       <h3>My <br />Bookshelf</h3>
     </header>
-    <nav>
-      <input type="button" value="전체" />
-      <input type="button" value="문학" />
-      <input type="button" value="비문학" />
-      <input type="button" class="subNavBtn" value="테마 변경" onclick="ChangeTheme()"/>
+    <nav id="mainNav">
+      <input type="button" value="책장" onclick="LoadBooks()" />
+      <input type="button" value="목록" onclick="LoadContent()" />
+      <input
+        type="button"
+        id="subNavBtn"
+        value="헤더 색"
+        onclick="ChangeHeader()"
+      />
     </nav>
 
     <main>
       <section></section>
-      <aside>
-      </aside>
+      <aside></aside>
     </main>
 
     <footer>
       <div class="audioPlayer">
-        <span style="color: #606c38; padding: 10px 10px 0 0">BGM</span>
+        <span>BGM</span>
         <audio src="audio/Morning.mp3" autoplay controls></audio>
       </div>
-      <p>202680059 홍예은 <br />웹프로그래밍 G반 종합 프로젝트 과제</p>
+      <p>
+        202680059 자유전공학부 홍예은 <br />웹프로그래밍 G반 종합 프로젝트 과제
+      </p>
     </footer>
 
     <script>
-      function ChangeTheme() {
+      function ChangeHeader() {
         let header = document.getElementsByTagName("header")[0];
-        header.style.backgroundcolor = "white";
+        let mainNav = document.getElementById("mainNav");
+        console.log(header.style.backgroundColor);
+        if (header.style.backgroundColor === "rgb(40, 54, 24)") {
+          header.style.backgroundColor = "#606c38";
+          mainNav.style.backgroundColor = "#606c38";
+        } else {
+          header.style.backgroundColor = "#283618";
+          mainNav.style.backgroundColor = "#283618";
+        }
       }
     </script>
   </body>

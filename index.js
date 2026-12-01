@@ -16,7 +16,7 @@ const books = [
     date: "2007.03.30",
     genre: "문학",
     src: "img/1984.png",
-    desc: "",
+    desc: "초반에는 지루했으나 끝까지 읽어야 진가를 발휘하는 책이다.",
     rate: 4,
   },
   {
@@ -26,7 +26,7 @@ const books = [
     date: "2003.06.30",
     genre: "문학",
     src: "img/나무.png",
-    desc: "",
+    desc: "작가의 놀라운 상상력을 경험할 수 있는 책이다.",
     rate: 5,
   },
   {
@@ -36,7 +36,7 @@ const books = [
     date: "2009.01.20",
     genre: "문학",
     src: "img/데미안.png",
-    desc: "",
+    desc: "왜 고전문학 추천 목록에 항상 오르는지 알 것 같은 소설이다.",
     rate: 5,
   },
   {
@@ -46,7 +46,7 @@ const books = [
     date: "2016.07.20",
     genre: "비문학",
     src: "img/설민석의조선왕조실록.png",
-    desc: "",
+    desc: "조선왕조실록을 이해하기 쉽게 재밌게 풀어낸 책이다.",
     rate: 5,
   },
   {
@@ -56,7 +56,7 @@ const books = [
     date: "2004.06.05",
     genre: "비문학",
     src: "img/세계사편력.png",
-    desc: "",
+    desc: "세계를 보는 관점을 넓혀주는 좋은 책이다.",
     rate: 4,
   },
   {
@@ -66,7 +66,7 @@ const books = [
     date: "1995.05.01",
     genre: "문학",
     src: "img/안네의일기.png",
-    desc: "",
+    desc: "역사적 상황을 생생하게 이해할 수 있는 수필이다.",
     rate: 5,
   },
   {
@@ -76,7 +76,7 @@ const books = [
     date: "2021.09.09",
     genre: "문학",
     src: "img/작별하지않는다.png",
-    desc: "",
+    desc: "감정 묘사가 매우 뛰어나 쉼없이 몰입할 수 있었던 책이다.",
     rate: 5,
   },
   {
@@ -86,28 +86,53 @@ const books = [
     date: "2005.12.19",
     genre: "비문학",
     src: "img/총균쇠.png",
-    desc: "",
+    desc: "인류사를 보는 관점이 이 책을 읽기 전과 후로 명확히 달라졌다.",
     rate: 5,
   },
 ];
 
 function LoadBooks() {
   const section = document.getElementsByTagName("section")[0];
+  if (section.hasChildNodes()) {
+    ClearChild(section);
+  }
+
   let bookshelfLine = document.createElement("div");
   bookshelfLine.classList.add("bookshelfLine");
   section.appendChild(bookshelfLine);
-  for (const book of books) {
-    const img = document.createElement("img");
+  for (let book of books) {
+    let img = document.createElement("img");
     img.src = book.src;
     img.alt = "책 표지";
     img.addEventListener("click", () => LoadBookInfo(book));
     bookshelfLine.appendChild(img);
     if (bookshelfLine.childElementCount === 5) {
-      const newBookshelfLine = document.createElement("div");
+      let newBookshelfLine = document.createElement("div");
       newBookshelfLine.classList.add("bookshelfLine");
       section.appendChild(newBookshelfLine);
       bookshelfLine = newBookshelfLine;
     }
+  }
+}
+
+function LoadContent() {
+  const section = document.getElementsByTagName("section")[0];
+  if (section.hasChildNodes()) {
+    ClearChild(section);
+  }
+
+  let navContent = document.createElement("nav");
+  navContent.classList.add("navContent");
+  section.appendChild(navContent);
+
+  let ol = document.createElement("ol");
+  navContent.appendChild(ol);
+
+  for (let book of books) {
+    let li = document.createElement("li");
+    li.innerHTML = `<a href="#">${book.title}</a>`;
+    li.addEventListener("click", () => LoadBookInfo(book));
+    ol.appendChild(li);
   }
 }
 
@@ -121,14 +146,14 @@ function LoadBookInfo(book) {
   if (aside.hasChildNodes()) {
     ClearChild(aside);
   }
-  
+
   let bookPanel = document.createElement("div");
   bookPanel.classList.add("bookPanel");
   aside.appendChild(bookPanel);
-  
+
   let bookInfo = document.createElement("div");
   bookInfo.classList.add("bookInfo");
-  
+
   let img = document.createElement("img");
   img.src = book.src;
   img.alt = "책 표지";
@@ -171,8 +196,8 @@ function LoadBookInfo(book) {
   let bookStar = document.createElement("div");
   bookStar.classList.add("bookStar");
   bookInfo.appendChild(bookStar);
-  
-  for (let count=0; count<=5; count++) {
+
+  for (let count = 0; count <= 5; count++) {
     let star = document.createElement("span");
     star.textContent = "☆";
     if (count <= book.rate) {
@@ -185,7 +210,7 @@ function LoadBookInfo(book) {
   closeBtn.type = "button";
   closeBtn.value = "X";
   closeBtn.addEventListener("click", () => ClearChild(aside));
-  bookPanel.appendChild(closeBtn); 
+  bookPanel.appendChild(closeBtn);
 }
 
 LoadBooks();
